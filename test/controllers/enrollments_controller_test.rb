@@ -2,7 +2,7 @@ require "test_helper"
 
 class EnrollmentsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
-    get enrollments_index_url
+    get enrollments_url
     assert_response :success
   end
 end
