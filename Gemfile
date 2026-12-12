@@ -85,6 +85,6 @@ group :development do
   gem 'capistrano', '~> 3.20.0'
   gem 'capistrano-rails'
   gem 'capistrano-bundler'
-  gem 'capistrano-rbenv'  
+  gem 'capistrano-rbenv'
   gem 'capistrano-puma', '~> 0.2.3', require: false
 end
