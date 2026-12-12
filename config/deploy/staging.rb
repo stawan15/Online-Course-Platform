@@ -9,4 +9,4 @@ set :nginx_server_name, 'practice.onbananacoding.com'
 set :deploy_to, '/srv/www/apps/practice'
 set :puma_service_unit_name, "puma_#{fetch(:application)}"
 # Postgres create db
-set :pg_ask_for_password, true 
+set :pg_ask_for_password, true
