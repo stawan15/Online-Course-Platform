@@ -1,0 +1,39 @@
+image: ruby:3.2
+
+stages:
+  - security
+  - lint
+  - test
+
+variables:
+  RAILS_ENV: test
+  BUNDLE_PATH: vendor/bundle
+
+default:
+  cache:
+    key:
+      files:
+        - Gemfile.lock
+    paths:
+      - vendor/bundle/
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends libvips42 libsqlite3-dev
+    - bundle install --jobs 4 --retry 3
+
+security:
+  stage: security
+  script:
+    - bin/brakeman --no-pager || true
+    - bin/bundler-audit || true
+    - bin/importmap audit || true
+
+lint:
+  stage: lint
+  script:
+    - bin/rubocop -f github
+
+test:
+  stage: test
+  script:
+    - bin/rails db:test:prepare test
